@@ -4,7 +4,7 @@ import adminAuth from "../middleware/adminAuth.js";
 
 const router = express.Router();
 
-// Get all products
+
 router.get("/", async (req, res) => {
     try {
         const result = await db.query("SELECT * FROM products ORDER BY id");
@@ -14,7 +14,6 @@ router.get("/", async (req, res) => {
     }
 });
 
-// Add product (admin only)
 router.post("/", adminAuth, async (req, res) => {
     const { name, price, description, img } = req.body;
     try {
@@ -28,7 +27,6 @@ router.post("/", adminAuth, async (req, res) => {
     }
 });
 
-// Update product (admin only)
 router.put("/:id", adminAuth, async (req, res) => {
     const { name, price, description, img } = req.body;
     try {
@@ -44,7 +42,6 @@ router.put("/:id", adminAuth, async (req, res) => {
     }
 });
 
-// Delete product (admin only)
 router.delete("/:id", adminAuth, async (req, res) => {
     try {
         const result = await db.query("DELETE FROM products WHERE id = $1 RETURNING *", [req.params.id]);
